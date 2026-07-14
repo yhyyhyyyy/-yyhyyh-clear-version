@@ -1,0 +1,55 @@
+<%- include('partials/head', { title: '关注动态 - Blog for yhyyh' }) %>
+<%- include('partials/nav') %>
+
+<div class="page-bg" style="background: #fdf2f8; padding: 30px 0 60px; min-height: 70vh;">
+
+<div style="max-width: 650px; margin: 0 auto; padding: 0 16px;">
+  <h1 style="font-weight: 700; margin-bottom: 4px;">📰 关注动态</h1>
+  <p style="color: var(--text-secondary); margin-bottom: 20px;">
+    你关注了 <%= followingCount %> 人，以下是他们的最新文章
+  </p>
+
+  <% if (articles.length === 0) { %>
+    <div style="text-align: center; padding: 60px 20px; background: #fff; border-radius: 12px;">
+      <p style="font-size: 3em; margin: 0;">📭</p>
+      <p style="color: #888; margin: 12px 0;">关注的人还没有发文章</p>
+      <a href="/users" class="btn btn-primary btn-sm">👥 去发现更多用户</a>
+    </div>
+  <% } else { %>
+    <% articles.forEach(function(a) { %>
+      <div style="background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 16px; box-shadow: 0 1px 8px rgba(0,0,0,0.05);">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+          <img src="/头像/Camera_1040g3k03225e09vnne3g5qd9bhjd35ubrir2t20_e.jpg"
+               style="width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 1px solid #86efac;">
+          <div>
+            <span style="font-weight: 600; color: #333; font-size: 0.95em;"><%= a.author %></span>
+            <span style="color: #aaa; font-size: 0.8em; margin-left: 8px;">
+              <%= a.createdAt ? new Date(a.createdAt).toLocaleDateString('zh-CN') : '' %>
+            </span>
+          </div>
+        </div>
+        <h3 style="margin: 0 0 8px;">
+          <a href="/article/<%= a._id %>" style="color: #333; text-decoration: none; font-size: 1.1em;">
+            <%= a.title %>
+          </a>
+        </h3>
+        <p style="color: #666; font-size: 0.9em; margin: 0 0 10px; line-height: 1.5;">
+          <%= (a.description || '').substring(0, 120) %><%= (a.description || '').length > 120 ? '...' : '' %>
+        </p>
+        <div style="color: #aaa; font-size: 0.8em;">
+          ❤️ <%= (a.likes && a.likes.length) || 0 %>
+          &nbsp;·&nbsp; 💬 <%= a.commentCount || 0 %>
+          &nbsp;·&nbsp; 👁 <%= a.views || 0 %>
+        </div>
+      </div>
+    <% }) %>
+  <% } %>
+
+  <div style="text-align: center; margin-top: 20px; display: flex; gap: 10px; justify-content: center;">
+    <a href="/users" class="btn btn-outline btn-sm">👥 发现更多用户</a>
+    <a href="/" class="btn btn-outline btn-sm">🏠 返回首页</a>
+  </div>
+</div>
+
+</div>
+<%- include('partials/footer') %>

@@ -1,0 +1,52 @@
+<%- include('partials/head', { title: '编辑文章 - Blog for yhyyh' }) %>
+<%- include('partials/nav') %>
+
+<link href="/vendor/quill.snow.css" rel="stylesheet">
+
+<div class="page-bg" style="background: #fffbeb; padding: 30px 0; min-height: 70vh;">
+<div class="container-sm" style="margin-top: 0;">
+  <h1 style="font-weight: 700;">✏️ 编辑文章</h1>
+
+  <form action="/<%= article._id %>?_method=PUT" method="POST">
+    <div>
+      <label for="title">标题</label>
+      <input required value="<%= article.title %>" type="text" name="title" id="title">
+    </div>
+
+    <div>
+      <label for="description">摘要</label>
+      <textarea name="description" id="description"><%= article.description %></textarea>
+    </div>
+
+    <div>
+      <label for="coverImage">封面图（图片 URL，可选）</label>
+      <input type="text" name="coverImage" id="coverImage" value="<%= article.coverImage || '' %>" placeholder="https://picsum.photos/800/400">
+    </div>
+    <div>
+      <label for="tags">标签（逗号分隔）</label>
+      <input type="text" name="tags" id="tags" value="<%= (article.tags || []).join(', ') %>" placeholder="JavaScript, Web, 教程">
+    </div>
+
+    <div>
+      <label>正文</label>
+      <div id="editor" style="height: 250px;"></div>
+      <input type="hidden" name="content">
+    </div>
+
+    <div style="text-align: right;">
+      <a href="/articles" class="btn btn-cancel btn-sm">取消</a>
+      <button class="btn btn-primary btn-sm" type="submit">更新</button>
+    </div>
+  </form>
+</div>
+
+<script>
+  window.__articleContent = <%- JSON.stringify(article.content || '') %>;
+</script>
+<script src="/vendor/quill.min.js"></script>
+<script src="/js/editor.js"></script>
+</div>
+</div>
+
+
+<%- include('partials/footer') %>

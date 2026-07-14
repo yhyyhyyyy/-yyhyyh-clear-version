@@ -1,0 +1,16 @@
+<header class="top-bar">
+  <a href="/" class="top-logo">📝 Blog</a>
+  <div class="top-actions">
+    <% if (typeof currentUser !== 'undefined' && currentUser) { %>
+      <span style="font-size: 0.8em; color: var(--text-secondary);">👤 <%= currentUser.username %></span>
+      <a href="/logout" style="font-size: 0.75em; color: var(--text-muted); text-decoration: none; margin-left: 6px;">退出</a>
+    <% } else { %>
+      <a href="/login" style="font-size: 0.8em; color: var(--text-secondary); text-decoration: none;">🔐 登录</a>
+      <a href="/register" style="font-size: 0.8em; color: var(--text-secondary); text-decoration: none; margin-left: 8px;">📝 注册</a>
+    <% } %>
+    <a href="/feed" style="font-size: 0.85em; color: var(--text-secondary); text-decoration: none; margin-left: 6px; padding: 4px 10px; border: 1px solid var(--card-border); border-radius: 16px;">📰 动态</a>
+    <a href="/users" style="font-size: 0.85em; color: var(--text-secondary); text-decoration: none; margin-left: 6px; padding: 4px 10px; border: 1px solid var(--card-border); border-radius: 16px;">👥 发现</a>
+    <a href="/me" style="font-size: 0.85em; color: var(--text-secondary); text-decoration: none; margin-left: 6px; padding: 4px 10px; border: 1px solid var(--card-border); border-radius: 16px;">👤 我的</a>
+    <button id="theme-toggle" class="theme-toggle" style="margin-left: 6px;">🌙</button>
+  </div>
+</header>

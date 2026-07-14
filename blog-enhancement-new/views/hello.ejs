@@ -1,0 +1,194 @@
+<%- include('partials/head', { title: 'Blog for yhyyh' }) %>
+<%- include('partials/nav') %>
+
+<!-- Hero -->
+<div class="hero">
+  <div style="display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap;">
+    <div class="hero-avatar" style="position: relative; width: 80px; height: 80px; flex-shrink: 0; margin-top: 12px;">
+      <img id="hero-avatar-img" src="" alt="" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 3px solid #f9a8d4; box-shadow: 0 4px 16px rgba(236,72,153,0.2); transition: opacity 0.35s ease;">
+    </div>
+    <div style="text-align: left;">
+      <h1 style="margin-bottom: 10px;">Welcome to Blog Plus!</h1>
+      <p style="margin-bottom: 0;">&nbsp;&nbsp;写点什么，记录下想分享的一切</p>
+    </div>
+  </div>
+  <p style="margin-top: 8px;">
+      <% if (typeof currentUser !== 'undefined' && currentUser) { %>
+        <% if (currentUser.role === 'admin') { %>
+          <span style="display: inline-block; background: #fce7f3; color: #be185d; padding: 4px 16px; border-radius: 20px; font-size: 0.85em; font-weight: 500; border: 1px solid #f9a8d4;">👑 管理员</span>
+        <% } else { %>
+          <span style="display: inline-block; background: #dcfce7; color: #16a34a; padding: 4px 16px; border-radius: 20px; font-size: 0.85em; font-weight: 500; border: 1px solid #86efac;">👤 <%= currentUser.username %></span>
+        <% } %>
+      <% } else { %>
+        <span style="display: inline-block; background: #f3f4f6; color: #6b7280; padding: 4px 16px; border-radius: 20px; font-size: 0.85em; font-weight: 500; border: 1px solid #e5e7eb;">👀 未登录</span>
+      <% } %>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="num"><%= articleCount %></div>
+      <div class="label"> 文章</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num"><%= commentCount %></div>
+      <div class="label">💬 评论</div>
+    </div>
+  </div>
+
+  <!-- 搜索栏（浏览器风格） -->
+  <form action="/search" method="GET" class="hero-search">
+    <span class="hero-search-icon">🔍</span>
+    <input type="text" name="keyword" placeholder="搜索文章..." autocomplete="off">
+    <button type="submit">搜索</button>
+  </form>
+
+  <div style="margin-top: 24px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+    <a href="/new" class="btn btn-outline" style="font-size: 0.95em; padding: 10px 24px; min-width: 130px;">✍️ 写文章</a>
+    <a href="/articles" class="btn btn-outline" style="font-size: 0.95em; padding: 10px 24px; min-width: 130px;">📝 浏览全部</a>
+    <a href="/feed" class="btn btn-outline" style="font-size: 0.95em; padding: 10px 24px; min-width: 130px; border-color: #ec4899; color: #ec4899;">📰 动态</a>
+    <a href="/users" class="btn btn-outline" style="font-size: 0.95em; padding: 10px 24px; min-width: 130px; border-color: #3b82f6; color: #3b82f6;">👥 发现用户</a>
+  </div>
+</div>
+
+<!-- 风采展示 -->
+<div class="gallery-section">
+  <h2 style="font-weight: 700; font-size: 1.3em; margin: 0 0 16px; text-align: center;">📸 风采展示</h2>
+  <div style="display: flex; gap: 40px; align-items: center; flex-wrap: wrap; justify-content: flex-start; max-width: 800px; margin: 0 auto;">
+    <div class="gallery-main">
+      <img id="gallery-img" src="" alt="风采展示">
+      <div class="gallery-dots" id="gallery-dots"></div>
+    </div>
+    <div style="flex: 0 0 240px; padding: 10px; color: var(--text-secondary); line-height: 1.8; text-align: left;">
+      <p style="font-size: 1.05em;">记录学习与生活的点滴，分享技术与成长的旅程。</p>
+      <p style="font-size: 0.9em; color: var(--text-muted);">✨ 欢迎来到我的博客空间</p>
+    </div>
+  </div>
+</div>
+
+<!-- 功能亮点 -->
+<div class="feature-section">
+  <div class="feature-card">
+    <div class="feature-icon">📝</div>
+    <h3>富文本写作</h3>
+    <p>Quill 编辑器，支持标题、代码块、图片、链接</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">🏷️</div>
+    <h3>标签分类</h3>
+    <p>每篇文章自定义标签，按标签筛选内容</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">💬</div>
+    <h3>评论互动</h3>
+    <p>发表评论、回复讨论、点赞交流</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">🌙</div>
+    <h3>深色模式</h3>
+    <p>一键切换深色/亮色，自动记忆偏好</p>
+  </div>
+</div>
+
+<!-- 文章网格 -->
+<div class="grid-section">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h2 style="font-weight: 700; font-size: 1.4em; margin: 0;">📰 最新文章</h2>
+    <a href="/articles" style="color: var(--text-secondary); font-size: 0.9em;">查看全部 →</a>
+  </div>
+
+  <% if (articles.length === 0) { %>
+    <div style="text-align: center; padding: 80px 20px; color: var(--text-muted);">
+      <div style="font-size: 4em; margin-bottom: 16px; opacity: 0.4;">📝</div>
+      <p style="font-size: 1.1em; margin: 0 0 8px; color: var(--text-secondary);">还没有文章</p>
+      <p style="margin: 0;"><a href="/new" class="btn btn-outline btn-sm">✍️ 写第一篇</a></p>
+    </div>
+  <% } else { %>
+    <div class="card-grid">
+      <% articles.forEach(function(a) { %>
+        <a href="/article/<%= a._id %>" class="grid-card">
+          <% if (a.coverImage) { %>
+            <div class="grid-card-img" style="background-image: url('<%= a.coverImage %>');"></div>
+          <% } else { %>
+            <div class="grid-card-placeholder"></div>
+          <% } %>
+          <div class="grid-card-body">
+            <h3><%= a.title %></h3>
+            <p class="grid-card-desc"><%= a.description || (a.content ? a.content.replace(/<[^>]*>/g, '').substring(0, 100) : '') %></p>
+            <div class="grid-card-meta">
+              <span><%= a.createdAt ? new Date(a.createdAt).toLocaleDateString('zh-CN') : '' %></span>
+              <span style="margin-left: 8px;">👁 <%= a.views || 0 %></span>
+              <span style="margin-left: 8px;">💬 <%= a.commentCount || 0 %></span>
+              <span style="margin-left: 8px;">❤️ <%= (a.likes && a.likes.length) || 0 %></span>
+              <% if (a.tags && a.tags.length > 0) { %>
+                <span style="margin-left: 8px;">
+                  <% a.tags.slice(0, 2).forEach(function(tag) { %>
+                    <span class="grid-tag"><%= tag %></span>
+                  <% }) %>
+                </span>
+              <% } %>
+            </div>
+          </div>
+        </a>
+      <% }) %>
+    </div>
+  <% } %>
+</div>
+
+<script>
+(function() {
+  var img = document.getElementById('gallery-img');
+  var dots = document.getElementById('gallery-dots');
+  if (!img || !dots) return;
+  var images = [];
+  var index = 0;
+  var timer;
+
+  function show(i) {
+    index = (i + images.length) % images.length;
+    img.style.opacity = '0';
+    setTimeout(function() {
+      img.src = '/images/' + images[index];
+      img.style.opacity = '1';
+    }, 200);
+    dots.querySelectorAll('span').forEach(function(d, j) { d.className = j === index ? 'active' : ''; });
+  }
+
+  fetch('/api/images')
+    .then(function(r) { return r.json(); })
+    .then(function(list) {
+      images = list;
+      if (!images.length) { img.src = ''; return; }
+      images.forEach(function(_, j) {
+        var d = document.createElement('span');
+        d.onclick = function() { show(j); resetTimer(); };
+        dots.appendChild(d);
+      });
+      show(0);
+      timer = setInterval(function() { show(index + 1); }, 3500);
+    });
+
+  function resetTimer() { clearInterval(timer); timer = setInterval(function() { show(index + 1); }, 3500); }
+})();
+</script>
+
+<script>
+(function() {
+  var img = document.getElementById('hero-avatar-img');
+  if (!img) return;
+  var images = [];
+  var index = 0;
+  function show(i) {
+    index = (i + images.length) % images.length;
+    img.style.opacity = '0';
+    setTimeout(function() { img.src = '/f/' + images[index]; img.style.opacity = '1'; }, 200);
+  }
+  fetch('/api/banners')
+    .then(function(r) { return r.json(); })
+    .then(function(list) {
+      images = list;
+      if (!images.length) return;
+      show(0);
+      setInterval(function() { show(index + 1); }, 2000);
+    });
+})();
+</script>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,22 @@
+<%- include('partials/head', { title: status + ' - ' + message }) %>
+<%- include('partials/nav') %>
+
+<div class="page-bg" style="background: #fff1f2; padding: 60px 0; min-height: 60vh;">
+<div class="container-left" style="text-align: center; margin-top: 0;">
+  <h1 style="font-size: 4em; color: #e74c3c; margin: 0;"><%= status %></h1>
+  <h2 style="color: #555;"><%= message %></h2>
+  <% if (typeof detail !== 'undefined' && detail) { %>
+    <p style="color: #888;"><%= detail %></p>
+  <% } %>
+
+  <% if (typeof stack !== 'undefined' && stack) { %>
+    <hr />
+    <pre style="text-align: left; font-size: 0.8em; color: #999; max-height: 200px; overflow-y: auto; background: #f9f9f9; padding: 10px; border-radius: 6px;"><%= stack %></pre>
+  <% } %>
+
+  <hr />
+  <a href="/">← 返回首页</a>
+</div>
+</div>
+
+<%- include('partials/footer') %>

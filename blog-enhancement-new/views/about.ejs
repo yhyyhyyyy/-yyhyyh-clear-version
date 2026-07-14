@@ -1,0 +1,36 @@
+<%- include('partials/head', { title: '关于 - Blog for yhyyh' }) %>
+<%- include('partials/nav') %>
+
+<div class="page-bg" style="background: #faf5ff; padding: 30px 0; min-height: 70vh;">
+<div class="container-left" style="margin-top: 0;">
+  <h1 class="blog-title" style="text-align: center;">ℹ️ 关于本博客</h1>
+  <hr />
+
+  <p style="line-height: 1.8;">
+    这是一个使用 <strong>Node.js + Express + MongoDB + EJS</strong> 构建的博客系统。
+  </p>
+
+  <h3>✨ 功能</h3>
+  <ul style="line-height: 2; padding-left: 20px;">
+    <li> 富文本编辑（Quill 编辑器）</li>
+    <li>🏷️ 文章标签分类</li>
+    <li>🔍 标题 & 标签搜索</li>
+    <li>💬 访客评论</li>
+    <li>🌙 深色模式</li>
+    <li> 分页浏览</li>
+    <li>💻 代码语法高亮</li>
+  </ul>
+
+  <h3>🛠 技术栈</h3>
+  <p style="line-height: 2;">
+    Express 5 &nbsp;|&nbsp; MongoDB + Mongoose &nbsp;|&nbsp; EJS 模板引擎<br/>
+    Quill 富文本 &nbsp;|&nbsp; highlight.js &nbsp;|&nbsp; Pino 日志<br/>
+    Helmet 安全 &nbsp;|&nbsp; ESLint + Prettier
+  </p>
+
+  <hr />
+  <p style="text-align: center; color: var(--text-muted);">Built with ❤️ by yhyyh</p>
+</div>
+</div>
+
+<%- include('partials/footer') %>

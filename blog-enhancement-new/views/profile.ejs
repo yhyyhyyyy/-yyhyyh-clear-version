@@ -1,0 +1,192 @@
+<%- include('partials/head', { title: '我的 - Blog for yhyyh' }) %>
+<%- include('partials/nav') %>
+
+<div class="page-bg" style="background: #fdf2f8; padding: 30px 0 60px; min-height: 70vh;">
+
+<% if (typeof currentUser !== 'undefined' && currentUser) { %>
+
+<div style="max-width: 700px; margin: 0 auto; padding: 0 16px;">
+
+  <!-- 个人头部卡片 -->
+  <div style="background: #fff; border-radius: 16px; padding: 30px; text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,0.06); margin-bottom: 20px;">
+    <img src="<%= currentUser.role === 'admin' ? '/头像/txtx.png' : '/头像/Camera_1040g3k03225e09vnne3g5qd9bhjd35ubrir2t20_e.jpg' %>"
+         alt="头像" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 3px solid <%= currentUser.role === 'admin' ? '#f9a8d4' : '#86efac' %>;">
+    <h1 style="font-weight: 700; margin: 10px 0 4px; font-size: 1.5em;"><%= currentUser.username %></h1>
+    <p style="color: <%= currentUser.role === 'admin' ? '#ec4899' : '#22c55e' %>; font-weight: 500; margin: 0;">
+      <%= currentUser.role === 'admin' ? '管理员' : '注册用户' %>
+    </p>
+
+    <!-- 个人数据条 -->
+    <div style="display: flex; justify-content: center; gap: 30px; margin-top: 20px; flex-wrap: wrap;">
+      <div style="text-align: center;">
+        <div style="font-size: 1.8em; font-weight: 700; color: #333;"><%= myArticleCount %></div>
+        <div style="color: #888; font-size: 0.85em;">📝 文章</div>
+      </div>
+      <div style="text-align: center;">
+        <div style="font-size: 1.8em; font-weight: 700; color: #333;"><%= myComments.length %></div>
+        <div style="color: #888; font-size: 0.85em;">💬 评论</div>
+      </div>
+      <div style="text-align: center;">
+        <div style="font-size: 1.8em; font-weight: 700; color: #333;"><%= likedArticles.length %></div>
+        <div style="color: #888; font-size: 0.85em;">❤️ 点赞</div>
+      </div>
+      <div style="text-align: center;">
+        <div style="font-size: 1.8em; font-weight: 700; color: #333;"><%= myViews %></div>
+        <div style="color: #888; font-size: 0.85em;">👁 阅读</div>
+      </div>
+      <div style="text-align: center;">
+        <div style="font-size: 1.8em; font-weight: 700; color: #333;"><%= myFollowingCount %></div>
+        <div style="color: #888; font-size: 0.85em;">👥 关注</div>
+      </div>
+      <div style="text-align: center;">
+        <div style="font-size: 1.8em; font-weight: 700; color: #333;"><%= myFollowersCount %></div>
+        <div style="color: #888; font-size: 0.85em;">👤 粉丝</div>
+      </div>
+    </div>
+
+    <!-- 站点数据 -->
+    <div style="margin-top: 16px; color: #aaa; font-size: 0.8em;">
+      全站共 <%= siteArticleCount %> 篇文章 · <%= siteCommentCount %> 条评论
+    </div>
+  </div>
+
+  <!-- 选项卡切换 -->
+  <div style="display: flex; gap: 0; margin-bottom: 0; background: #fff; border-radius: 12px 12px 0 0; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
+    <button class="profile-tab active" data-tab="articles" style="flex: 1; padding: 14px; border: none; background: #fce7f3; color: #be185d; font-weight: 600; cursor: pointer; font-size: 0.95em; transition: 0.2s;">
+      📝 我的文章
+    </button>
+    <button class="profile-tab" data-tab="likes" style="flex: 1; padding: 14px; border: none; background: #fafafa; color: #888; font-weight: 600; cursor: pointer; font-size: 0.95em; transition: 0.2s;">
+      ❤️ 赞过的
+    </button>
+    <button class="profile-tab" data-tab="comments" style="flex: 1; padding: 14px; border: none; background: #fafafa; color: #888; font-weight: 600; cursor: pointer; font-size: 0.95em; transition: 0.2s;">
+      💬 我的评论
+    </button>
+  </div>
+
+  <!-- 内容区 -->
+  <div style="background: #fff; border-radius: 0 0 12px 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); min-height: 200px;">
+
+    <!-- 我的文章 -->
+    <div id="tab-articles" class="profile-content">
+      <% if (myArticles.length === 0) { %>
+        <p style="text-align: center; color: #aaa; padding: 40px 0;">还没有发表过文章</p>
+      <% } else { %>
+        <% myArticles.forEach(function(a) { %>
+          <div style="border-bottom: 1px solid #f0f0f0; padding: 14px 0; display: flex; justify-content: space-between; align-items: center;">
+            <div style="flex: 1; min-width: 0;">
+              <a href="/article/<%= a._id %>" style="color: #333; text-decoration: none; font-weight: 500; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                <%= a.title %>
+              </a>
+              <span style="color: #aaa; font-size: 0.8em;">
+                <%= a.createdAt ? new Date(a.createdAt).toLocaleDateString('zh-CN') : '' %>
+                &nbsp;·&nbsp; 👁 <%= a.views || 0 %>
+                &nbsp;·&nbsp; ❤️ <%= (a.likes && a.likes.length) || 0 %>
+              </span>
+            </div>
+            <% if (currentUser.role === 'admin') { %>
+              <a href="/edit/<%= a._id %>" style="color: #888; font-size: 0.85em; margin-left: 12px; white-space: nowrap;">编辑</a>
+            <% } %>
+          </div>
+        <% }) %>
+      <% } %>
+    </div>
+
+    <!-- 赞过的文章 -->
+    <div id="tab-likes" class="profile-content" style="display: none;">
+      <% if (likedArticles.length === 0) { %>
+        <p style="text-align: center; color: #aaa; padding: 40px 0;">还没有点赞过文章</p>
+      <% } else { %>
+        <% likedArticles.forEach(function(a) { %>
+          <div style="border-bottom: 1px solid #f0f0f0; padding: 14px 0;">
+            <a href="/article/<%= a._id %>" style="color: #333; text-decoration: none; font-weight: 500;">
+              <%= a.title %>
+            </a>
+            <span style="color: #aaa; font-size: 0.8em; margin-left: 8px;">
+              <%= a.createdAt ? new Date(a.createdAt).toLocaleDateString('zh-CN') : '' %>
+              <% if (a.author) { %> · ✍️ <%= a.author %><% } %>
+            </span>
+          </div>
+        <% }) %>
+      <% } %>
+    </div>
+
+    <!-- 我的评论 -->
+    <div id="tab-comments" class="profile-content" style="display: none;">
+      <% if (myComments.length === 0) { %>
+        <p style="text-align: center; color: #aaa; padding: 40px 0;">还没有发表过评论</p>
+      <% } else { %>
+        <% myComments.forEach(function(c) { %>
+          <div style="border-bottom: 1px solid #f0f0f0; padding: 14px 0;">
+            <div style="margin-bottom: 4px;">
+              <span style="color: #888; font-size: 0.8em;">
+                <%= c.createdAt ? new Date(c.createdAt).toLocaleDateString('zh-CN') : '' %>
+              </span>
+            </div>
+            <p style="margin: 4px 0; color: #444; line-height: 1.5;"><%= c.content %></p>
+            <a href="/article/<%= c.article %>" style="color: #3498db; font-size: 0.85em; text-decoration: none;">
+              → 查看原文
+            </a>
+          </div>
+        <% }) %>
+      <% } %>
+    </div>
+
+  </div>
+
+  <!-- 操作按钮 -->
+  <div style="display: flex; gap: 10px; justify-content: center; margin-top: 20px;">
+    <a href="/logout" class="btn btn-primary btn-sm">🚪 退出登录</a>
+    <a href="/" class="btn btn-outline btn-sm">🏠 返回首页</a>
+  </div>
+
+</div>
+
+<% } else { %>
+
+  <!-- 未登录 -->
+  <div class="container-left" style="text-align: center; margin-top: 0;">
+    <img src="/头像/Camera_1040g3k03225e09vnne3g5qd9bhjd35ubrir2t20_e.jpg" alt="头像" style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid #d1d5db; display: block; margin: 0 auto 12px;">
+    <h1 style="font-weight: 700; margin: 0;">游客</h1>
+    <p style="color: var(--text-secondary);">你当前以游客身份浏览</p>
+    <hr />
+    <div style="margin-top: 16px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+      <a href="/register" class="btn btn-primary btn-sm">📝 注册</a>
+      <a href="/login" class="btn btn-outline btn-sm">🔐 登录</a>
+      <a href="/" class="btn btn-outline btn-sm">🏠 返回首页</a>
+    </div>
+  </div>
+
+<% } %>
+
+</div>
+
+<!-- 选项卡切换 JS -->
+<script>
+(function() {
+  var tabs = document.querySelectorAll('.profile-tab');
+  var contents = document.querySelectorAll('.profile-content');
+
+  tabs.forEach(function(tab) {
+    tab.addEventListener('click', function() {
+      var target = this.dataset.tab;
+
+      // 切换 tab 样式
+      tabs.forEach(function(t) {
+        t.classList.remove('active');
+        t.style.background = '#fafafa';
+        t.style.color = '#888';
+      });
+      this.classList.add('active');
+      this.style.background = '#fce7f3';
+      this.style.color = '#be185d';
+
+      // 切换内容
+      contents.forEach(function(c) { c.style.display = 'none'; });
+      var el = document.getElementById('tab-' + target);
+      if (el) el.style.display = 'block';
+    });
+  });
+})();
+</script>
+
+<%- include('partials/footer') %>

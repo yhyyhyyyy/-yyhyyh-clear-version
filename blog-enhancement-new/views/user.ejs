@@ -1,0 +1,83 @@
+<%- include('partials/head', { title: targetUser.username + ' - Blog for yhyyh' }) %>
+<%- include('partials/nav') %>
+
+<div class="page-bg" style="background: #fdf2f8; padding: 30px 0 60px; min-height: 70vh;">
+
+<div style="max-width: 600px; margin: 0 auto; padding: 0 16px;">
+
+  <!-- 用户头部 -->
+  <div style="background: #fff; border-radius: 16px; padding: 30px; text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,0.06); margin-bottom: 20px;">
+    <img src="/头像/Camera_1040g3k03225e09vnne3g5qd9bhjd35ubrir2t20_e.jpg"
+         style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 3px solid <%= targetUser.role === 'admin' ? '#f9a8d4' : '#86efac' %>;">
+    <h1 style="font-weight: 700; margin: 10px 0 4px; font-size: 1.5em;"><%= targetUser.username %></h1>
+    <p style="color: <%= targetUser.role === 'admin' ? '#ec4899' : '#22c55e' %>; font-weight: 500; margin: 0;">
+      <%= targetUser.role === 'admin' ? '管理员' : '注册用户' %>
+    </p>
+
+    <!-- 数据条 -->
+    <div style="display: flex; justify-content: center; gap: 24px; margin-top: 18px;">
+      <div style="text-align: center;">
+        <div style="font-size: 1.5em; font-weight: 700;"><%= userArticles.length %></div>
+        <div style="color: #888; font-size: 0.8em;">文章</div>
+      </div>
+      <div style="text-align: center;">
+        <div style="font-size: 1.5em; font-weight: 700;"><%= followersCount %></div>
+        <div style="color: #888; font-size: 0.8em;">粉丝</div>
+      </div>
+      <div style="text-align: center;">
+        <div style="font-size: 1.5em; font-weight: 700;"><%= followingCount %></div>
+        <div style="color: #888; font-size: 0.8em;">关注</div>
+      </div>
+    </div>
+
+    <!-- 关注按钮（不是自己才显示） -->
+    <% if (!isMe) { %>
+      <div style="margin-top: 18px;">
+        <% if (isFollowing) { %>
+          <form action="/unfollow/<%= targetUser._id %>" method="POST" style="display: inline;">
+            <button style="background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; padding: 8px 24px; border-radius: 20px; cursor: pointer; font-size: 0.95em;">✓ 已关注</button>
+          </form>
+        <% } else { %>
+          <form action="/follow/<%= targetUser._id %>" method="POST" style="display: inline;">
+            <button style="background: #ec4899; color: #fff; border: none; padding: 8px 24px; border-radius: 20px; cursor: pointer; font-size: 0.95em;">+ 关注</button>
+          </form>
+        <% } %>
+      </div>
+    <% } %>
+  </div>
+
+  <!-- 用户文章列表 -->
+  <div style="background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
+    <h2 style="font-weight: 600; font-size: 1.1em; margin: 0 0 16px;">
+      📝 <%= isMe ? '我的文章' : targetUser.username + ' 的文章' %>
+    </h2>
+
+    <% if (userArticles.length === 0) { %>
+      <p style="text-align: center; color: #aaa; padding: 30px 0;">还没有发表过文章</p>
+    <% } else { %>
+      <% userArticles.forEach(function(a) { %>
+        <div style="border-bottom: 1px solid #f0f0f0; padding: 12px 0; display: flex; justify-content: space-between; align-items: center;">
+          <div style="flex: 1; min-width: 0;">
+            <a href="/article/<%= a._id %>" style="color: #333; text-decoration: none; font-weight: 500; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+              <%= a.title %>
+            </a>
+            <span style="color: #aaa; font-size: 0.8em;">
+              <%= a.createdAt ? new Date(a.createdAt).toLocaleDateString('zh-CN') : '' %>
+              &nbsp;·&nbsp; ❤️ <%= (a.likes && a.likes.length) || 0 %>
+              &nbsp;·&nbsp; 👁 <%= a.views || 0 %>
+            </span>
+          </div>
+        </div>
+      <% }) %>
+    <% } %>
+  </div>
+
+  <div style="text-align: center; margin-top: 20px; display: flex; gap: 10px; justify-content: center;">
+    <a href="/users" class="btn btn-outline btn-sm">👥 发现更多用户</a>
+    <a href="/" class="btn btn-outline btn-sm">🏠 返回首页</a>
+  </div>
+
+</div>
+
+</div>
+<%- include('partials/footer') %>

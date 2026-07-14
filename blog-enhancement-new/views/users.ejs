@@ -1,0 +1,62 @@
+<%- include('partials/head', { title: '发现用户 - Blog for yhyyh' }) %>
+<%- include('partials/nav') %>
+
+<div class="page-bg" style="background: #eff6ff; padding: 30px 0 60px; min-height: 70vh;">
+
+<div style="max-width: 600px; margin: 0 auto; padding: 0 16px;">
+  <h1 style="font-weight: 700; margin-bottom: 8px;">👥 发现用户</h1>
+  <p style="color: var(--text-secondary); margin-bottom: 12px;">关注其他用户，看看他们在读什么、写什么</p>
+
+  <!-- 搜索 -->
+  <form action="/users" method="GET" style="margin-bottom: 20px; display: flex; gap: 8px;">
+    <input type="text" name="keyword" value="<%= typeof keyword !== 'undefined' ? keyword : '' %>" placeholder="搜索用户名..." style="flex: 1; padding: 10px 14px; border: 2px solid #e5e7eb; border-radius: 10px; font-size: 0.95em;">
+    <button type="submit" style="background: #3b82f6; color: #fff; border: none; padding: 10px 20px; border-radius: 10px; cursor: pointer; font-size: 0.95em;">🔍</button>
+  </form>
+
+  <% if (typeof keyword !== 'undefined' && keyword) { %>
+    <p style="color: var(--text-secondary); font-size: 0.9em; margin-bottom: 16px;">搜索 "<%= keyword %>" 找到 <%= users.length %> 个用户</p>
+  <% } %>
+
+  <% if (users.length === 0) { %>
+    <p style="text-align: center; color: #aaa; padding: 60px 0;">还没有其他用户</p>
+  <% } %>
+
+  <% users.forEach(function(u) { %>
+    <% if (typeof currentUser !== 'undefined' && currentUser && u._id.toString() === currentUser._id.toString()) { return; } %>
+    <div style="background: #fff; border-radius: 12px; padding: 16px 20px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 1px 6px rgba(0,0,0,0.04);">
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <a href="/user/<%= u._id %>">
+          <img src="/头像/Camera_1040g3k03225e09vnne3g5qd9bhjd35ubrir2t20_e.jpg"
+               style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid #86efac;">
+        </a>
+        <div>
+          <a href="/user/<%= u._id %>" style="font-weight: 600; color: #333; text-decoration: none; font-size: 1.05em;">
+            <%= u.username %>
+          </a>
+          <span style="color: #aaa; font-size: 0.8em; display: block;">
+            <%= u.role === 'admin' ? '管理员' : '注册用户' %>
+            <% if (u.bio) { %> · <%= u.bio %><% } %>
+          </span>
+        </div>
+      </div>
+      <div>
+        <% if (followingIds.includes(u._id.toString())) { %>
+          <form action="/unfollow/<%= u._id %>" method="POST">
+            <button style="background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; padding: 7px 16px; border-radius: 20px; cursor: pointer; font-size: 0.85em;">已关注</button>
+          </form>
+        <% } else { %>
+          <form action="/follow/<%= u._id %>" method="POST">
+            <button style="background: #ec4899; color: #fff; border: none; padding: 7px 16px; border-radius: 20px; cursor: pointer; font-size: 0.85em;">+ 关注</button>
+          </form>
+        <% } %>
+      </div>
+    </div>
+  <% }) %>
+
+  <div style="text-align: center; margin-top: 20px;">
+    <a href="/" class="btn btn-outline btn-sm">🏠 返回首页</a>
+  </div>
+</div>
+
+</div>
+<%- include('partials/footer') %>

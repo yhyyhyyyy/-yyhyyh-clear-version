@@ -1,0 +1,200 @@
+<%- include('partials/head', { title: article.title + ' - Blog for yhyyh' }) %>
+<%- include('partials/nav') %>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/github.min.css">
+
+<div class="page-bg" style="background: #fdf2f8; padding: 30px 0 10px;">
+
+<div class="article-container">
+  <% if (article.coverImage) { %>
+    <img src="<%= article.coverImage %>" alt="<%= article.title %>" style="width: 100%; max-height: 360px; object-fit: cover; border-radius: 8px; margin-bottom: 24px;">
+  <% } %>
+  <h1 class="article-title"><%= article.title %></h1>
+
+  <p class="article-meta">
+    <%= article.createdAt ? new Date(article.createdAt).toLocaleString('zh-CN') : '' %>
+    &nbsp;·&nbsp; 👁 <%= article.views || 0 %> 阅读
+    <% if (article.author) { %>
+      &nbsp;·&nbsp; ✍️ <%= article.author %>
+    <% } %>
+  </p>
+
+  <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 20px;">
+    <button id="like-btn" class="btn btn-outline btn-sm" style="font-size: 0.85em;">
+      ❤️ <span id="like-count"><%= (article.likes && article.likes.length) || 0 %></span> 赞
+    </button>
+    <% if (typeof currentUser !== 'undefined' && currentUser && currentUser.role === 'admin') { %>
+      <a href="/edit/<%= article._id %>" class="btn btn-edit">✏️ 编辑</a>
+      <form action="/<%= article._id %>?_method=DELETE" method="POST" style="display: inline;" onsubmit="return confirm('确定要删除这篇文章吗？');">
+        <button class="btn-delete" type="submit">🗑 删除</button>
+      </form>
+    <% } %>
+  </div>
+
+  <% if (article.tags && article.tags.length > 0) { %>
+    <p style="margin-bottom: 20px;">
+      <% article.tags.forEach(function(tag) { %>
+        <a href="/search?tag=<%= encodeURIComponent(tag) %>" class="tag-badge">#<%= tag %></a>
+      <% }) %>
+    </p>
+  <% } %>
+
+  <hr />
+
+  <div class="article-body">
+    <%- article.content || article.description %>
+  </div>
+</div>
+
+<!-- 评论区 -->
+<div class="article-container" style="margin-top: 20px;">
+  <h2 style="font-weight: 700; font-size: 1.3em;">💬 评论 (<%= comments.length %>)</h2>
+
+  <% if (comments.length === 0) { %>
+    <p style="color: var(--text-muted);">还没有评论，来说两句吧</p>
+  <% } %>
+
+  <% comments.forEach(function(c) { %>
+    <div class="comment-item" style="<%= c.parent ? 'margin-left: 36px; border-left: 2px solid var(--accent-light); padding-left: 16px;' : '' %>">
+      <div style="display: flex; align-items: center; gap: 6px;">
+        <img src="/头像/Camera_1040g3k03225e09vnne3g5qd9bhjd35ubrir2t20_e.jpg"
+             style="width: 22px; height: 22px; border-radius: 50%; object-fit: cover; border: 1px solid #86efac;">
+        <span class="comment-nickname"><%= c.nickname %></span>
+        <span class="comment-time"><%= c.createdAt ? new Date(c.createdAt).toLocaleString('zh-CN') : '' %></span>
+      </div>
+      <p class="comment-content"><%= c.content %></p>
+      <div style="display: flex; gap: 8px; align-items: center;">
+        <button class="comment-delete comment-like-btn" data-id="<%= c._id %>">❤️ <span class="cl-count"><%= (c.likes && c.likes.length) || 0 %></span></button>
+        <button class="comment-delete comment-reply-btn" data-id="<%= c._id %>" data-nickname="<%= c.nickname %>">💬 回复</button>
+        <% if (typeof currentUser !== 'undefined' && currentUser && currentUser.role === 'admin') { %>
+          <form action="/comments/<%= c._id %>?_method=DELETE" method="POST" style="display: inline;">
+            <button type="submit" class="comment-delete" title="删除">🗑</button>
+          </form>
+        <% } %>
+      </div>
+
+      <!-- 回复表单（默认隐藏） -->
+      <div class="reply-form" id="reply-form-<%= c._id %>" style="display: none; margin-top: 10px;">
+        <form action="/comments/<%= c._id %>/reply" method="POST">
+          <% if (typeof currentUser !== 'undefined' && currentUser) { %>
+            <input type="hidden" name="nickname" value="<%= currentUser.username %>">
+            <span style="font-size: 0.8em; color: var(--text-muted);">回复身份：<%= currentUser.username %></span>
+          <% } else { %>
+            <input required type="text" name="nickname" placeholder="你的昵称" style="max-width: 200px; font-size: 0.85em; margin-bottom: 4px;">
+          <% } %>
+          <textarea name="content" placeholder="回复 <%= c.nickname %>..." style="height: 50px; font-size: 0.85em;"></textarea>
+          <button class="btn btn-primary" type="submit" style="font-size: 0.8em; padding: 4px 12px; margin-top: 4px;">回复</button>
+        </form>
+      </div>
+
+      <!-- 子回复 -->
+      <% if (typeof c.replies !== 'undefined' && c.replies.length > 0) { %>
+        <% c.replies.forEach(function(r) { %>
+          <div class="comment-item" style="margin-left: 20px; border-left: 2px solid var(--accent-light); padding-left: 14px; margin-top: 10px; font-size: 0.9em;">
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <img src="/头像/Camera_1040g3k03225e09vnne3g5qd9bhjd35ubrir2t20_e.jpg"
+                   style="width: 20px; height: 20px; border-radius: 50%; object-fit: cover; border: 1px solid #86efac;">
+              <span class="comment-nickname"><%= r.nickname %></span>
+              <span class="comment-time"><%= r.createdAt ? new Date(r.createdAt).toLocaleString('zh-CN') : '' %></span>
+            </div>
+            <p class="comment-content"><span style="color: var(--accent); font-size: 0.85em;">回复 @<%= c.nickname %></span> <%= r.content %></p>
+            <div style="display: flex; gap: 8px;">
+              <button class="comment-delete comment-like-btn" data-id="<%= r._id %>">❤️ <span class="cl-count"><%= (r.likes && r.likes.length) || 0 %></span></button>
+              <% if (typeof currentUser !== 'undefined' && currentUser && currentUser.role === 'admin') { %>
+                <form action="/comments/<%= r._id %>?_method=DELETE" method="POST" style="display: inline;">
+                  <button type="submit" class="comment-delete" title="删除">🗑</button>
+                </form>
+              <% } %>
+            </div>
+          </div>
+        <% }) %>
+      <% } %>
+    </div>
+  <% }) %>
+
+  <hr />
+  <h3 style="font-weight: 600;">✍️ 写评论</h3>
+  <form action="/article/<%= article._id %>/comments" method="POST">
+    <div>
+      <label for="nickname">昵称</label>
+      <% if (typeof currentUser !== 'undefined' && currentUser) { %>
+        <input required type="text" name="nickname" id="nickname" value="<%= currentUser.username %>" readonly style="max-width: 300px; background: #f0f0f0;">
+        <span style="font-size: 0.8em; color: var(--text-muted);">（已登录）</span>
+      <% } else { %>
+        <input required type="text" name="nickname" id="nickname" placeholder="你的昵称" style="max-width: 300px;">
+      <% } %>
+    </div>
+    <div>
+      <label for="commentContent">内容</label>
+      <textarea name="content" id="commentContent" placeholder="说点什么..." style="height: 80px;"></textarea>
+    </div>
+    <button class="btn btn-primary btn-sm" type="submit">发表评论</button>
+  </form>
+</div>
+
+<script>
+(function() {
+  // 回复按钮
+  document.querySelectorAll('.comment-reply-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var form = document.getElementById('reply-form-' + this.dataset.id);
+      form.style.display = form.style.display === 'none' ? 'block' : 'none';
+    });
+  });
+  // 点赞评论
+  document.querySelectorAll('.comment-like-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var id = this.dataset.id;
+      var self = this;
+      fetch('/comments/' + id + '/like', { method: 'POST' })
+        .then(function(r) { return r.json(); })
+        .then(function(d) {
+          self.querySelector('.cl-count').textContent = d.likes;
+          if (d.liked) {
+            self.style.color = '#e74c3c';
+          } else {
+            self.style.color = '';
+          }
+        });
+    });
+  });
+})();
+</script>
+
+<div class="back-links">
+  <a href="/articles">← 返回文章列表</a>
+</div>
+
+</div>
+
+
+</div><!-- .page-bg -->
+
+<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+
+<script>
+(function() {
+  var btn = document.getElementById('like-btn');
+  if (!btn) return;
+  btn.addEventListener('click', function() {
+    btn.disabled = true;
+    fetch('/article/<%= article._id %>/like', { method: 'POST' })
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        document.getElementById('like-count').textContent = data.likes;
+        if (data.liked) {
+          btn.style.borderColor = '#e74c3c';
+          btn.style.color = '#e74c3c';
+        } else {
+          btn.style.borderColor = '';
+          btn.style.color = '';
+        }
+        btn.disabled = false;
+      })
+      .catch(function() { btn.disabled = false; });
+  });
+})();
+</script>
+
+<%- include('partials/footer') %>

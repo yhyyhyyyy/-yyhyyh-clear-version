@@ -1,0 +1,69 @@
+<%- include('partials/head', { title: '使用教程 - Blog for yhyyh' }) %>
+<%- include('partials/nav') %>
+
+<div class="page-bg" style="background: #fdf2f8; padding: 40px 0; min-height: 70vh;">
+
+<div class="container-left" style="margin-top: 0;">
+  <h1 style="font-weight: 700; text-align: center; margin-bottom: 24px;">📖 使用教程</h1>
+
+  <!-- 首页 -->
+  <div style="border-left: 4px solid #f9a8d4; border-radius: 0 10px 10px 0; background: #fff; padding: 16px 20px; margin: 16px 0;">
+    <h3 style="margin: 0 0 8px; color: #be185d;">🏠 首页</h3>
+    <p style="color: var(--text-secondary); line-height: 1.8; margin: 0; font-size: 0.95em;">
+      打开系统后进入首页，顶部欢迎横幅显示文章和评论总数。下方搜索栏可搜索文章，再往下是最新文章的三列卡片。点击卡片进入详情，点击"写文章"或"浏览全部"按钮跳转。
+    </p>
+  </div>
+
+  <!-- 游客模式 -->
+  <div style="border-left: 4px solid #f9a8d4; border-radius: 0 10px 10px 0; background: #fff; padding: 16px 20px; margin: 16px 0;">
+    <h3 style="margin: 0 0 8px; color: #be185d;">👀 游客模式</h3>
+    <p style="color: var(--text-secondary); line-height: 1.8; margin: 0; font-size: 0.95em;">
+      无需登录，打开即用。可浏览文章、搜索、发表评论、回复评论、点赞文章和评论、撰写新文章。游客模式下文章列表只显示"阅读"按钮，顶部会有蓝色提示条引导登录。
+    </p>
+  </div>
+
+  <!-- 管理员模式 -->
+  <div style="border-left: 4px solid #f9a8d4; border-radius: 0 10px 10px 0; background: #fff; padding: 16px 20px; margin: 16px 0;">
+    <h3 style="margin: 0 0 8px; color: #be185d;">🔐 管理员模式</h3>
+    <p style="color: var(--text-secondary); line-height: 1.8; margin: 0; font-size: 0.95em;">
+      点击底部"登录"，输入 <strong>admin / admin123</strong>。登录后顶部栏显示用户名，文章列表出现"编辑"和"删除"按钮，评论也可删除。可编辑任意文章、删除文章和评论。点"退出"回到游客模式。
+    </p>
+  </div>
+
+  <!-- 写文章 -->
+  <div style="border-left: 4px solid #f9a8d4; border-radius: 0 10px 10px 0; background: #fff; padding: 16px 20px; margin: 16px 0;">
+    <h3 style="margin: 0 0 8px; color: #be185d;">📝 写文章</h3>
+    <p style="color: var(--text-secondary); line-height: 1.8; margin: 0; font-size: 0.95em;">
+      填写标题、摘要、封面图 URL（可选）、标签（逗号分隔）。用富文本编辑器撰写正文，支持加粗、标题、列表、引用、代码块、插入图片和链接。代码块会自动语法高亮。
+    </p>
+  </div>
+
+  <!-- 评论 -->
+  <div style="border-left: 4px solid #f9a8d4; border-radius: 0 10px 10px 0; background: #fff; padding: 16px 20px; margin: 16px 0;">
+    <h3 style="margin: 0 0 8px; color: #be185d;">💬 评论与回复</h3>
+    <p style="color: var(--text-secondary); line-height: 1.8; margin: 0; font-size: 0.95em;">
+      文章底部填昵称和内容即可评论。点击评论的"回复"可展开回复表单，回复会缩进显示并标注"回复 @xxx"。每条评论都有点赞按钮。
+    </p>
+  </div>
+
+  <!-- 深色模式 -->
+  <div style="border-left: 4px solid #f9a8d4; border-radius: 0 10px 10px 0; background: #fff; padding: 16px 20px; margin: 16px 0;">
+    <h3 style="margin: 0 0 8px; color: #be185d;">🌙 深色模式</h3>
+    <p style="color: var(--text-secondary); line-height: 1.8; margin: 0; font-size: 0.95em;">
+      点击顶部栏或底部的 🌙 按钮切换深色/亮色，浏览器自动记住你的选择。
+    </p>
+  </div>
+
+  <!-- 我的 -->
+  <div style="border-left: 4px solid #f9a8d4; border-radius: 0 10px 10px 0; background: #fff; padding: 16px 20px; margin: 16px 0;">
+    <h3 style="margin: 0 0 8px; color: #be185d;">👤 我的页面</h3>
+    <p style="color: var(--text-secondary); line-height: 1.8; margin: 0; font-size: 0.95em;">
+      点击"我的"查看个人主页。管理员显示头像、用户名、站点统计和已发布文章列表；游客显示站点数据和登录入口。
+    </p>
+  </div>
+
+</div>
+
+</div>
+
+<%- include('partials/footer') %>
